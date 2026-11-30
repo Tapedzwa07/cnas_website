@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pay CNAS Online | CNAS</title>
+<meta name="description" content="Secure online payment for CNAS services that you have agreed with us, such as WhatsApp chatbot setup and monthly fees.">
+<link rel="canonical" href="https://cnas.co.zw/pay.html">
+<meta property="og:title" content="Pay CNAS Online | CNAS"><meta property="og:description" content="Secure online payment for CNAS services that you have agreed with us, such as WhatsApp chatbot setup and monthly fees."><meta property="og:url" content="https://cnas.co.zw/pay.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=5"><link rel="icon" type="image/png" href="img/logo-240.png">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html"><img src="img/logo-240.png" alt="Carbon Neutral Advisory Services logo"><span>CNAS<small>Research &middot; Innovation &middot; Impact</small></span></a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="chatbots.html" class="nav-bots">WhatsApp Chatbots</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://wa.me/263777791851" class="nav-cta" target="_blank" rel="noopener">Get in touch</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow"><i></i>Step 4</span>
+    <h1>Pay CNAS online</h1>
+    <p>For clients who have already agreed the service with CNAS. Not sure yet? <a href="chatbots.html" style="color:#9fe39a;font-weight:700">Read the guides</a> and book a free consultation first.</p>
+  </div>
+</section>
+<section class="block">
+  <div class="container pay-grid">
+    <form id="payf" class="payform" novalidate>
+      <label>What are you paying for?
+        <select name="item" id="item" required><option value="">Choose&hellip;</option><optgroup label="Setup fee (paid once, in two halves)">
+            <option value="starter_dep" data-a="75">Starter: setup deposit, 50% ($75)</option>
+            <option value="starter_bal" data-a="75">Starter: setup balance at go-live, 50% ($75)</option>
+            <option value="growth_dep" data-a="150">Growth: setup deposit, 50% ($150)</option>
+            <option value="growth_bal" data-a="150">Growth: setup balance at go-live, 50% ($150)</option>
+          </optgroup>
+          <optgroup label="Monthly service fee">
+            <option value="m_starter" data-a="50">Starter: monthly fee ($50)</option>
+            <option value="m_growth" data-a="100">Growth: monthly fee ($100)</option>
+            <option value="m_pro" data-a="200">Pro: monthly fee ($200)</option>
+          </optgroup>
+          <optgroup label="Pro setup, extra work or other agreed amount">
+            <option value="quote">Amount on my CNAS quotation or invoice</option>
+          </optgroup></select></label>
+      <div id="qbox" hidden>
+        <div class="two"><label>Amount in US$<input name="amount" id="amount" type="number" min="10" max="5000" step="0.01" inputmode="decimal" placeholder="e.g. 650"></label>
+        <label>Quotation or invoice number<input name="quote_ref" maxlength="40" placeholder="e.g. Q-2026-014"></label></div>
+      </div>
+      <div class="two"><label>Business name<input name="business" maxlength="80" required autocomplete="organization"></label>
+      <label>Type of business<select name="btype"><option>Shop / retail</option><option>Restaurant / takeaway</option><option>Water supply / delivery</option><option>School / college</option><option>Clinic / pharmacy</option><option>Lodge / guest house</option><option>Car hire</option><option>Other</option></select></label></div>
+      <div class="two"><label>Your name<input name="name" maxlength="80" required autocomplete="name"></label>
+      <label>Phone (WhatsApp)<input name="phone" type="tel" maxlength="25" required placeholder="077 123 4567" autocomplete="tel"></label></div>
+      <label>Email (optional, for your receipt)<input name="email" type="email" maxlength="80" autocomplete="email"></label>
+      <label class="agree"><input type="checkbox" name="agree" value="1" required> <span>I have read the <a href="chatbots.html#guides" target="_blank">guide for my business</a> and agreed the service with CNAS.</span></label>
+      <div class="total">Amount to pay: <b id="tot">&mdash;</b></div>
+      <button class="btn" id="paybtn" type="submit">Continue to secure payment</button>
+      <p id="perr" class="perr" role="alert"></p>
+    </form>
+    <aside class="paynote">
+      <h3>How payment works</h3>
+      <ul class="checks">
+        <li>You are taken to the secure payment page of Linkwa, our payment provider, to pay by mobile money or bank card.</li>
+        <li>CNAS never sees or stores your card or mobile money PIN.</li>
+        <li>After paying you return here and see your CNAS reference. Payment is checked with the provider before it is confirmed.</li>
+        <li>Payments are made under the service agreement you signed with CNAS. For any question about a payment, contact us with your reference.</li>
+      </ul>
+      <p class="small-note">Questions? WhatsApp <a href="https://wa.me/263777791851" target="_blank" rel="noopener">+263 77 779 1851</a> or email <a href="mailto:info@cnas.co.zw">info@cnas.co.zw</a>.</p>
+    </aside>
+  </div>
+</section>
+<script>
+(function(){
+var API='https://api.cnas.co.zw/chat',f=document.getElementById('payf'),it=document.getElementById('item'),qb=document.getElementById('qbox'),am=document.getElementById('amount'),tot=document.getElementById('tot'),er=document.getElementById('perr'),bt=document.getElementById('paybtn');
+var p=new URLSearchParams(location.search).get('item');if(p){it.value=p;}
+function upd(){var o=it.options[it.selectedIndex];qb.hidden=it.value!=='quote';var a=it.value==='quote'?parseFloat(am.value):parseFloat(o&&o.getAttribute('data-a'));tot.textContent=a>0?('US$'+a.toFixed(2)):'\u2014';}
+it.addEventListener('change',upd);am.addEventListener('input',upd);upd();
+f.addEventListener('submit',function(e){e.preventDefault();er.textContent='';
+ var d={action:'svc_pay'};new FormData(f).forEach(function(v,k){d[k]=v;});
+ if(!d.item){er.textContent='Please choose what you are paying for.';return;}
+ if(!d.agree){er.textContent='Please confirm that you have read the guide and agreed the service with CNAS.';return;}
+ bt.disabled=true;bt.textContent='Opening secure payment\u2026';
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(function(r){return r.json();}).then(function(r){
+  if(r&&r.checkout_url){location.href=r.checkout_url;return;}
+  er.textContent=(r&&r.error)||'Something went wrong. Please try again.';bt.disabled=false;bt.textContent='Continue to secure payment';
+ }).catch(function(){er.textContent='We could not reach the payment server. Please check your connection and try again.';bt.disabled=false;bt.textContent='Continue to secure payment';});
+});
+})();
+</script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div><div class="foot-brand"><img src="img/logo-240.png" alt=""><b>CNAS</b></div><h4>Carbon Neutral Advisory Services</h4>
+        <p>Environmental consulting, industrial training, academic research support and applied technology across Zimbabwe, Botswana and South Africa.</p></div>
+      <div><h4>Contact</h4>
+        <p>Zimbabwe: +263 77 779 1851</p>
+        <p>Botswana: +267 71 505 830</p>
+        <p>South Africa: +27 69 580 1598</p>
+        <p>Email: <a href="mailto:info@cnas.co.zw">info@cnas.co.zw</a></p>
+        <p><a class="li-link" href="https://www.linkedin.com/company/144797220/" target="_blank" rel="noopener"><span>in</span> Follow CNAS on LinkedIn</a></p></div>
+      <div><h4>Pages</h4>
+        <p><a href="index.html">Home</a></p>
+        <p><a href="services.html">Services</a></p>
+        <p><a href="about.html">About</a></p>
+        <p><a href="contact.html">Contact</a></p></div>
+      <div><h4>Legal</h4>
+        <p><a href="privacy.html">Privacy Policy</a></p>
+        <p><a href="terms.html">Terms of Use</a></p>
+        <p><a href="data-deletion.html">Data Deletion</a></p></div>
+    </div>
+    <div class="copyright"><p>&copy; 2026 Carbon Neutral Advisory Services. All rights reserved.</p></div>
+  </div>
+</footer>
+</body>
+</html>

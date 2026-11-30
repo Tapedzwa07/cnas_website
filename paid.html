@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment result | CNAS</title>
+<meta name="description" content="Result of your CNAS online payment.">
+<link rel="canonical" href="https://cnas.co.zw/paid.html">
+<meta property="og:title" content="Payment result | CNAS"><meta property="og:description" content="Result of your CNAS online payment."><meta property="og:url" content="https://cnas.co.zw/paid.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=5"><link rel="icon" type="image/png" href="img/logo-240.png">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html"><img src="img/logo-240.png" alt="Carbon Neutral Advisory Services logo"><span>CNAS<small>Research &middot; Innovation &middot; Impact</small></span></a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="chatbots.html" class="nav-bots">WhatsApp Chatbots</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://wa.me/263777791851" class="nav-cta" target="_blank" rel="noopener">Get in touch</a>
+    </nav>
+  </div>
+</header>
+<section class="block">
+  <div class="container"><div class="paidbox" id="box"><h1 id="h">Checking your payment&hellip;</h1><p id="m">Please wait a moment while we confirm your payment with the payment provider.</p><div id="d"></div>
+  <div class="cta-btns" id="btns" hidden><a href="index.html" class="btn btn-outline">Back to the home page</a><a href="https://wa.me/263777791851" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp CNAS</a></div></div></div>
+</section>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),su=q.get('short_url'),pr=q.get('payment_reference'),h=document.getElementById('h'),m=document.getElementById('m'),d=document.getElementById('d'),b=document.getElementById('btns'),box=document.getElementById('box');
+function show(cls,t,msg,det){box.className='paidbox '+cls;h.textContent=t;m.textContent=msg;if(det)d.innerHTML=det;b.hidden=false;}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+if(su&&!pr){show('bad','Payment not completed','The payment was not completed, so you have not been charged. You can try again from the payment page.','<p><a class="btn" href="pay.html">Back to payment</a></p>');return;}
+if(!su||!pr){show('','No payment to check','This page shows the result after you pay CNAS online.','<p><a class="btn" href="pay.html">Go to the payment page</a></p>');return;}
+fetch('https://api.cnas.co.zw/chat',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'svc_confirm',short_url:su,payment_reference:pr})}).then(function(r){return r.json();}).then(function(r){
+ try{history.replaceState(null,'',location.pathname);}catch(e){}
+ if(r.paid){show('ok','Payment received. Thank you!','CNAS has received your payment. We will be in touch on WhatsApp to confirm the next steps. Please keep your reference.','<table class="rcpt"><tr><td>CNAS reference</td><td><b>'+esc(r.ref)+'</b></td></tr><tr><td>Business</td><td>'+esc(r.business)+'</td></tr><tr><td>Paid for</td><td>'+esc(r.item)+'</td></tr><tr><td>Amount</td><td>'+esc(r.amount)+'</td></tr><tr><td>Payment reference</td><td>'+esc(pr)+'</td></tr></table>');}
+ else if(r.status&&r.status!=='FAILED'&&r.status!=='CANCELLED'&&r.status!=='EXPIRED'){show('wait','Payment being confirmed',r.error||'Your payment is still being confirmed.','<p>Your payment reference: <b>'+esc(pr)+'</b>'+(r.ref?' &middot; CNAS reference: <b>'+esc(r.ref)+'</b>':'')+'</p>');}
+ else{show('bad','Payment not confirmed',r.error||'We could not confirm this payment.','<p>Payment reference: <b>'+esc(pr)+'</b></p><p><a class="btn" href="pay.html">Try again</a></p>');}
+}).catch(function(){show('wait','We could not check right now','Your payment may still have gone through. Please do not pay again; send us your payment reference on WhatsApp and we will confirm it.','<p>Payment reference: <b>'+esc(pr)+'</b></p>');});
+})();
+</script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div><div class="foot-brand"><img src="img/logo-240.png" alt=""><b>CNAS</b></div><h4>Carbon Neutral Advisory Services</h4>
+        <p>Environmental consulting, industrial training, academic research support and applied technology across Zimbabwe, Botswana and South Africa.</p></div>
+      <div><h4>Contact</h4>
+        <p>Zimbabwe: +263 77 779 1851</p>
+        <p>Botswana: +267 71 505 830</p>
+        <p>South Africa: +27 69 580 1598</p>
+        <p>Email: <a href="mailto:info@cnas.co.zw">info@cnas.co.zw</a></p>
+        <p><a class="li-link" href="https://www.linkedin.com/company/144797220/" target="_blank" rel="noopener"><span>in</span> Follow CNAS on LinkedIn</a></p></div>
+      <div><h4>Pages</h4>
+        <p><a href="index.html">Home</a></p>
+        <p><a href="services.html">Services</a></p>
+        <p><a href="about.html">About</a></p>
+        <p><a href="contact.html">Contact</a></p></div>
+      <div><h4>Legal</h4>
+        <p><a href="privacy.html">Privacy Policy</a></p>
+        <p><a href="terms.html">Terms of Use</a></p>
+        <p><a href="data-deletion.html">Data Deletion</a></p></div>
+    </div>
+    <div class="copyright"><p>&copy; 2026 Carbon Neutral Advisory Services. All rights reserved.</p></div>
+  </div>
+</footer>
+</body>
+</html>
