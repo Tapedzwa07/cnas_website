@@ -277,6 +277,7 @@ table.pk td:first-child{font-weight:700;color:var(--navy);width:20%}
 table.pk td.pk-hi{background:#f3faf0}
 table.pk td.pr{font-family:Poppins,sans-serif;font-size:24px;font-weight:700;color:var(--navy)}
 table.pk td.pr small{display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:var(--muted)}
+table.pk.rf{min-width:600px}table.pk.rf td:first-child{width:42%}table.pk.rf th{font-size:16px}
 .costs{margin-top:34px;background:var(--bg);border-radius:var(--radius);padding:28px}
 .costs h3{margin-bottom:12px}
 .small-note{color:var(--muted);font-size:14px;margin-top:14px}
