@@ -36,17 +36,18 @@
     <form id="payf" class="payform" novalidate>
       <label>What are you paying for?
         <select name="item" id="item" required><option value="">Choose&hellip;</option><optgroup label="Setup fee (paid once, in two halves)">
-            <option value="starter_dep" data-a="75">Starter: setup deposit, 50% ($75)</option>
-            <option value="starter_bal" data-a="75">Starter: setup balance at go-live, 50% ($75)</option>
-            <option value="growth_dep" data-a="150">Growth: setup deposit, 50% ($150)</option>
-            <option value="growth_bal" data-a="150">Growth: setup balance at go-live, 50% ($150)</option>
+            <option value="s150_dep" data-a="75">Lite or Standard: setup deposit, 50% ($75)</option>
+            <option value="s150_bal" data-a="75">Lite or Standard: setup balance at go-live, 50% ($75)</option>
+            <option value="s300_dep" data-a="150">Business: setup deposit, 50% ($150)</option>
+            <option value="s300_bal" data-a="150">Business: setup balance at go-live, 50% ($150)</option>
           </optgroup>
-          <optgroup label="Monthly service fee">
-            <option value="m_starter" data-a="50">Starter: monthly fee ($50)</option>
-            <option value="m_growth" data-a="100">Growth: monthly fee ($100)</option>
-            <option value="m_pro" data-a="200">Pro: monthly fee ($200)</option>
+          <optgroup label="Running fee">
+            <option value="y_lite" data-a="60">Lite: yearly running fee ($60)</option>
+            <option value="m_standard" data-a="25">Standard: monthly fee ($25)</option>
+            <option value="y_standard" data-a="250">Standard: yearly fee, paid in advance ($250)</option>
+            <option value="m_business" data-a="50">Business: monthly fee ($50)</option>
           </optgroup>
-          <optgroup label="Pro setup, extra work or other agreed amount">
+          <optgroup label="Extra changes or other agreed amount">
             <option value="quote">Amount on my CNAS quotation or invoice</option>
           </optgroup></select></label>
       <div id="qbox" hidden>
