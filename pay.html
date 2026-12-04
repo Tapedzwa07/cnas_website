@@ -58,7 +58,8 @@
       <label>Type of business<select name="btype"><option>Shop / retail</option><option>Restaurant / takeaway</option><option>Water supply / delivery</option><option>School / college</option><option>Clinic / pharmacy</option><option>Lodge / guest house</option><option>Car hire</option><option>Other</option></select></label></div>
       <div class="two"><label>Your name<input name="name" maxlength="80" required autocomplete="name"></label>
       <label>Phone (WhatsApp)<input name="phone" type="tel" maxlength="25" required placeholder="077 123 4567" autocomplete="tel"></label></div>
-      <label>Email (optional, for your receipt)<input name="email" type="email" maxlength="80" autocomplete="email"></label>
+      <div class="two"><label>Email (optional, for your receipt)<input name="email" type="email" maxlength="80" autocomplete="email"></label>
+      <label>Referral code (optional)<input name="referral" id="referral" maxlength="20" placeholder="If a partner referred you" autocomplete="off" style="text-transform:uppercase"></label></div>
       <label class="agree"><input type="checkbox" name="agree" value="1" required> <span>I have read the <a href="chatbots.html#guides" target="_blank">guide for my business</a> and agreed the service with CNAS, including the <a href="chatbots.html#refunds" target="_blank">refund policy</a>.</span></label>
       <div class="total">Amount to pay: <b id="tot">&mdash;</b></div>
       <button class="btn" id="paybtn" type="submit">Continue to secure payment</button>
@@ -80,10 +81,11 @@
 (function(){
 var API='https://api.cnas.co.zw/chat',f=document.getElementById('payf'),it=document.getElementById('item'),qb=document.getElementById('qbox'),am=document.getElementById('amount'),tot=document.getElementById('tot'),er=document.getElementById('perr'),bt=document.getElementById('paybtn');
 var p=new URLSearchParams(location.search).get('item');if(p){it.value=p;}
+var rf=document.getElementById('referral'),rc=new URLSearchParams(location.search).get('ref');if(!rc){try{var st=JSON.parse(localStorage.getItem('cnas_ref')||'null');if(st&&st.c&&Date.now()-st.t<90*864e5)rc=st.c;}catch(x){}}if(rc){rf.value=rc.replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,20);}
 function upd(){var o=it.options[it.selectedIndex];qb.hidden=it.value!=='quote';var a=it.value==='quote'?parseFloat(am.value):parseFloat(o&&o.getAttribute('data-a'));tot.textContent=a>0?('US$'+a.toFixed(2)):'\u2014';}
 it.addEventListener('change',upd);am.addEventListener('input',upd);upd();
 f.addEventListener('submit',function(e){e.preventDefault();er.textContent='';
- var d={action:'svc_pay'};new FormData(f).forEach(function(v,k){d[k]=v;});
+ var d={action:'svc_pay'};new FormData(f).forEach(function(v,k){d[k]=v;});if(d.referral)d.referral=d.referral.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
  if(!d.item){er.textContent='Please choose what you are paying for.';return;}
  if(!d.agree){er.textContent='Please confirm that you have read the guide and agreed the service with CNAS.';return;}
  bt.disabled=true;bt.textContent='Opening secure payment\u2026';
@@ -118,6 +120,6 @@ f.addEventListener('submit',function(e){e.preventDefault();er.textContent='';
     <div class="copyright"><p>&copy; 2026 Carbon Neutral Advisory Services. All rights reserved.</p></div>
   </div>
 </footer>
-<script src="analytics.js?v=1" defer></script>
+<script src="analytics.js?v=2" defer></script>
 </body>
 </html>
