@@ -363,3 +363,6 @@ table.pk.wy td.wy-o{color:#5a6b82;width:34%}
 table.pk.wy td.wy-c{background:#f3faf0;position:relative;padding-left:40px}
 .wy-y{position:absolute;left:14px;top:13px;width:18px;height:18px;border-radius:50%;background:#25D366;color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center}
 .bots-why{margin-top:16px}.bots-why a{color:#5be38f;font-weight:700;font-size:16.5px;text-decoration:none;border-bottom:1px dashed rgba(91,227,143,.6)}
+
+.hero-try{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.hero-try span{font-size:14px;opacity:.85}
