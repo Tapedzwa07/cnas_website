@@ -374,17 +374,16 @@ table.pk.wy td.wy-c{background:#f3faf0;position:relative;padding-left:40px}
 .client figcaption{font-size:13px;font-weight:600;margin-top:6px;color:var(--ink,#0b1f3d)}
 
 /* breaking news */
-.breaking{background:linear-gradient(135deg,#071a33,#0b3d91);color:#fff;padding:48px 0}
-.bk-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-.bk-tag{display:inline-block;background:#dc2626;color:#fff;font-weight:800;letter-spacing:.1em;padding:7px 14px;border-radius:6px;font-size:13px;animation:bkpulse 2s infinite}
-@keyframes bkpulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.6)}50%{box-shadow:0 0 0 10px rgba(220,38,38,0)}}
-.breaking h2{font-size:clamp(26px,3.6vw,42px);line-height:1.12;margin:14px 0 12px;color:#fff}
+.breaking{background:linear-gradient(135deg,#071a33,#0b3d91);color:#fff;padding:22px 0}
+.bk-grid{display:grid;grid-template-columns:1fr 150px;gap:28px;align-items:center}
+.bk-tag{display:inline-block;background:#dc2626;color:#fff;font-weight:800;letter-spacing:.1em;padding:4px 10px;border-radius:5px;font-size:11px;animation:bkpulse 2s infinite}
+@keyframes bkpulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.6)}50%{box-shadow:0 0 0 8px rgba(220,38,38,0)}}
+.breaking h2{font-size:clamp(18px,2vw,23px);line-height:1.25;margin:8px 0 6px;color:#fff}
 .breaking h2 em{color:#4ade80;font-style:normal}
-.breaking p{color:#dbeafe;font-size:17px}
-.bk-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
-.bk-two div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 16px}
-.bk-two b{display:block;margin-bottom:6px;color:#fff}.bk-two span{color:#cbd5e1;font-size:15px;line-height:1.45}
-.bk-price{margin:6px 0 16px}.bk-price b{color:#fbbf24}
+.breaking p{color:#dbeafe;font-size:15px;line-height:1.5;margin:0 0 12px;max-width:760px}
+.breaking .bk-price{color:#fbbf24;font-weight:700}
+.bk-actions{display:flex;gap:10px;flex-wrap:wrap}
+.breaking .btn{padding:9px 18px;font-size:14px}
 .breaking .btn.btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
-.breaking img{width:100%;border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.4);display:block}
-@media (max-width:860px){.bk-grid{grid-template-columns:1fr}.bk-two{grid-template-columns:1fr}}
+.bk-img img{width:150px;border-radius:12px;box-shadow:0 12px 26px rgba(0,0,0,.35);display:block}
+@media (max-width:720px){.bk-grid{grid-template-columns:1fr}.bk-img{display:none}.breaking{padding:18px 0}}
