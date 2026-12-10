@@ -387,3 +387,25 @@ table.pk.wy td.wy-c{background:#f3faf0;position:relative;padding-left:40px}
 .breaking .btn.btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
 .bk-img img{width:150px;border-radius:12px;box-shadow:0 12px 26px rgba(0,0,0,.35);display:block}
 @media (max-width:720px){.bk-grid{grid-template-columns:1fr}.bk-img{display:none}.breaking{padding:18px 0}}
+/* compact top of page: breaking news + chatbots hero fit in one window */
+.breaking{padding:12px 0}.bk-grid{grid-template-columns:1fr 100px;gap:18px}
+.bk-tag{font-size:10px;padding:3px 8px}
+.breaking h2{font-size:16px;margin:5px 0 3px}
+.breaking p{font-size:14px;margin:0 0 8px}
+.breaking .btn{padding:6px 14px;font-size:13px}
+.bk-img img{width:100px;border-radius:8px}
+#chatbots.bots{padding:26px 0 30px}
+#chatbots .bots-grid{gap:28px}
+#chatbots .bots-tag{font-size:11px;padding:4px 10px}
+#chatbots.bots h1{font-size:30px;margin-top:10px}
+#chatbots.bots .lead{font-size:14px;margin-top:8px}
+#chatbots .bots-list{margin-top:12px;gap:6px}
+#chatbots .bots-list li{font-size:14px}
+#chatbots .bots-list svg{width:18px;height:18px;padding:3px}
+#chatbots .hero-actions{margin-top:14px;gap:10px}
+#chatbots .hero-actions .btn{padding:8px 16px;font-size:14px}
+#chatbots .hero-actions .btn svg{width:18px;height:18px}
+#chatbots .bots-note,#chatbots .bots-why{font-size:13px;margin-top:8px}
+#chatbots .bots-phone{width:min(230px,100%)}
+#chatbots .bots-phone video{border-radius:24px;border-width:6px}
+#chatbots.bots .hero-actions .btn{padding:7px 14px;font-size:13.5px;gap:6px}
