@@ -81,6 +81,7 @@
 (function(){
 var API='https://api.cnas.co.zw/chat',f=document.getElementById('payf'),it=document.getElementById('item'),qb=document.getElementById('qbox'),am=document.getElementById('amount'),tot=document.getElementById('tot'),er=document.getElementById('perr'),bt=document.getElementById('paybtn');
 var p=new URLSearchParams(location.search).get('item');if(p){it.value=p;}
+var Q=new URLSearchParams(location.search),setv=function(n,v){var e=f.elements[n];if(e&&v)e.value=v.slice(0,80);};if(Q.get('qref')){setv('quote_ref',Q.get('qref').replace(/[^A-Za-z0-9-]/g,''));setv('business',Q.get('biz'));setv('name',Q.get('nm'));setv('phone',Q.get('ph'));if(it.value==='quote')setv('amount',Q.get('amt'));}
 var rf=document.getElementById('referral'),rc=new URLSearchParams(location.search).get('ref');if(!rc){try{var st=JSON.parse(localStorage.getItem('cnas_ref')||'null');if(st&&st.c&&Date.now()-st.t<90*864e5)rc=st.c;}catch(x){}}if(rc){rf.value=rc.replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,20);}
 function upd(){var o=it.options[it.selectedIndex];qb.hidden=it.value!=='quote';var a=it.value==='quote'?parseFloat(am.value):parseFloat(o&&o.getAttribute('data-a'));tot.textContent=a>0?('US$'+a.toFixed(2)):'\u2014';}
 it.addEventListener('change',upd);am.addEventListener('input',upd);upd();
