@@ -187,7 +187,7 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;line-height:1.2;color:var(--nav
 
 /* ---------- footer ---------- */
 .site-footer{background:var(--navy);color:#c4d3e8;padding:64px 0 0;font-size:15px}
-.site-footer .cols{display:grid;grid-template-columns:1.5fr 1.2fr 1fr 1fr;gap:36px}
+.site-footer .cols{display:grid;grid-template-columns:1.4fr 1.2fr .8fr 1.3fr .9fr;gap:30px}
 .site-footer h4{color:#fff;font-size:17px;margin-bottom:14px}
 .site-footer p{margin-bottom:8px}
 .site-footer a{color:#c4d3e8}
@@ -251,6 +251,8 @@ h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;line-height:1.2;color:var(--nav
 
 /* ---------- chatbot guides, packages and payment pages ---------- */
 .nav a.nav-bots.active{background:#25D366;color:#fff}
+.nav a.nav-ai{color:#7c2d12;background:#fef3c7}
+.nav a.nav-ai:hover,.nav a.nav-ai.active{background:#f59e0b;color:#fff}
 .bots-steps{text-align:center;color:#dbe8f7;margin-top:34px;font-size:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 18px}
 .bots-steps a{color:#5be38f;font-weight:700}
 .btn.btn-sm{padding:9px 16px;font-size:14px;box-shadow:none}
@@ -409,3 +411,17 @@ table.pk.wy td.wy-c{background:#f3faf0;position:relative;padding-left:40px}
 #chatbots .bots-phone{width:min(230px,100%)}
 #chatbots .bots-phone video{border-radius:24px;border-width:6px}
 #chatbots.bots .hero-actions .btn{padding:7px 14px;font-size:13.5px;gap:6px}
+
+/* service pages */
+.svc-intro{color:var(--ink);font-size:17px;line-height:1.65;max-width:820px;margin:0 0 16px}
+.svc-pk{min-width:0}
+.svc-pk td:first-child{width:auto}
+details.faq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 10px;max-width:860px}
+details.faq summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:16px}
+details.faq p{margin:10px 0 0;line-height:1.6;color:var(--ink)}
+.cta .btn{margin-right:8px}
+.foot-svc p{margin:0 0 6px}
+.btn-ghost{background:transparent;color:var(--navy);border:2px solid var(--navy);box-shadow:none}
+.cta .btn-ghost{color:#fff;border-color:#fff}
+.svc-more{margin:-4px 0 14px;font-weight:600}
+.svc-more a{color:var(--green-d)}
