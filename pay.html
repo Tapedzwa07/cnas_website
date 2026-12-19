@@ -74,6 +74,12 @@
         <li>After paying you return here and see your CNAS reference. Payment is checked with the provider before it is confirmed.</li>
         <li>Payments are made under the service agreement you signed with CNAS and our <a href="chatbots.html#refunds" target="_blank">refund policy</a>: for example, the full setup deposit is refunded if you cancel before setup starts. Approved refunds are paid within 7 working days.</li>
       </ul>
+      <div class="ecobox" style="margin:16px 0;padding:14px 16px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:12px">
+        <h3 style="margin:0 0 6px;font-size:1.05em">Online payment not working?</h3>
+        <p style="margin:0 0 6px">Pay with EcoCash merchant code <b>021388</b>. On your phone, dial:</p>
+        <p style="margin:0 0 6px;font:700 1.15em/1.3 monospace;letter-spacing:.5px">*153*2*2*021388*<span id="ecoamt">AMOUNT</span>#</p>
+        <p style="margin:0">Then send the EcoCash confirmation message, with your name and what you paid for, on WhatsApp to <a href="https://wa.me/263777791851" target="_blank" rel="noopener">+263 77 779 1851</a>. We check it and send your receipt.</p>
+      </div>
       <p class="small-note">Questions? WhatsApp <a href="https://wa.me/263777791851" target="_blank" rel="noopener">+263 77 779 1851</a> or email <a href="mailto:info@cnas.co.zw">info@cnas.co.zw</a>.</p>
     </aside>
   </div>
@@ -84,7 +90,7 @@ var API='https://api.cnas.co.zw/chat',f=document.getElementById('payf'),it=docum
 var p=new URLSearchParams(location.search).get('item');if(p){it.value=p;}
 var Q=new URLSearchParams(location.search),setv=function(n,v){var e=f.elements[n];if(e&&v)e.value=v.slice(0,80);};if(Q.get('qref')){setv('quote_ref',Q.get('qref').replace(/[^A-Za-z0-9-]/g,''));setv('business',Q.get('biz'));setv('name',Q.get('nm'));setv('phone',Q.get('ph'));if(it.value==='quote')setv('amount',Q.get('amt'));}
 var rf=document.getElementById('referral'),rc=new URLSearchParams(location.search).get('ref');if(!rc){try{var st=JSON.parse(localStorage.getItem('cnas_ref')||'null');if(st&&st.c&&Date.now()-st.t<90*864e5)rc=st.c;}catch(x){}}if(rc){rf.value=rc.replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,20);}
-function upd(){var o=it.options[it.selectedIndex];qb.hidden=it.value!=='quote';var a=it.value==='quote'?parseFloat(am.value):parseFloat(o&&o.getAttribute('data-a'));tot.textContent=a>0?('US$'+a.toFixed(2)):'\u2014';}
+function upd(){var o=it.options[it.selectedIndex];qb.hidden=it.value!=='quote';var a=it.value==='quote'?parseFloat(am.value):parseFloat(o&&o.getAttribute('data-a'));tot.textContent=a>0?('US$'+a.toFixed(2)):'\u2014';var ea=document.getElementById('ecoamt');if(ea)ea.textContent=a>0?(a%1?a.toFixed(2):String(a)):'AMOUNT';}
 it.addEventListener('change',upd);am.addEventListener('input',upd);upd();
 f.addEventListener('submit',function(e){e.preventDefault();er.textContent='';
  var d={action:'svc_pay'};new FormData(f).forEach(function(v,k){d[k]=v;});if(d.referral)d.referral=d.referral.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
@@ -93,7 +99,7 @@ f.addEventListener('submit',function(e){e.preventDefault();er.textContent='';
  bt.disabled=true;bt.textContent='Opening secure payment\u2026';
  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(function(r){return r.json();}).then(function(r){
   if(r&&r.checkout_url){location.href=r.checkout_url;return;}
-  er.textContent=(r&&r.error)||'Something went wrong. Please try again.';bt.disabled=false;bt.textContent='Continue to secure payment';
+  er.textContent=((r&&r.error)||'Something went wrong. Please try again.')+' You can also pay with EcoCash merchant 021388 (see the box on this page).';bt.disabled=false;bt.textContent='Continue to secure payment';
  }).catch(function(){er.textContent='We could not reach the payment server. Please check your connection and try again.';bt.disabled=false;bt.textContent='Continue to secure payment';});
 });
 })();
