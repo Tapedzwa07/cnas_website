@@ -141,7 +141,7 @@
 .nx .hero h1{font-size:clamp(34px,5vw,60px);line-height:1.12;margin:0 0 20px;text-transform:uppercase;font-weight:700}
 .nx .hero p.lead{color:var(--mut);font-size:18px;max-width:560px;margin:0 0 28px}
 .nx .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.nx .visual{position:relative;height:560px}
+.nx .visual{position:relative;height:580px}
 .nx .orb{position:absolute;inset:40px;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(59,130,246,.35),rgba(124,58,237,.18) 45%,transparent 70%);filter:blur(6px)}
 .nx .ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(34,211,238,.25);transform:translate(-50%,-50%)}
 .nx .phone{position:absolute;left:46%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);width:250px;height:500px;border-radius:40px;padding:12px;background:linear-gradient(160deg,#1e2741,#0b1020);
@@ -149,8 +149,13 @@
 .nx .phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;display:block}
 .nx .call{position:absolute;font-size:13px;color:var(--mut);width:150px;z-index:2}.nx .call b{display:block;font:700 30px 'Space Mono',monospace;color:#fff}
 .nx .call::before{content:"";position:absolute;height:1px;width:90px;background:linear-gradient(90deg,transparent,#5b6b8f)}
-.nx .c1{right:-40px;top:60px}.nx .c1::before{right:100%;top:22px}.nx .c2{left:-6px;bottom:110px;width:128px}.nx .c2::before{left:100%;top:22px}.nx .c3{right:-40px;bottom:50px}.nx .c3::before{right:100%;top:22px}
-@media(max-width:900px){.nx .hero .wrap{grid-template-columns:1fr}.nx .visual{height:520px}.nx .call{display:none}}
+.nx .c1{right:-30px;top:30px}.nx .c1::before{right:100%;top:22px}.nx .c2{left:-20px;bottom:70px;width:140px}.nx .c2::before{left:100%;top:22px}.nx .c3{right:-30px;bottom:30px}.nx .c3::before{right:100%;top:22px}
+@media(max-width:900px){.nx .hero .wrap{grid-template-columns:1fr}.nx .visual{height:min(92vw,520px)}.nx .robot{width:100%}.nx .call{display:none}}
+.nx .robot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:118%;max-width:640px;height:auto;
+  -webkit-mask-image:radial-gradient(circle at 50% 48%,#000 46%,transparent 71%);mask-image:radial-gradient(circle at 50% 48%,#000 46%,transparent 71%);
+  filter:drop-shadow(0 0 40px rgba(34,211,238,.25));animation:nxfloat 7s ease-in-out infinite}
+@keyframes nxfloat{50%{transform:translate(-50%,calc(-50% - 10px))}}
+.nx .call{text-shadow:0 2px 10px #000}
 /* client strip */
 .nx .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0;background:#070a12}
 .nx .track{display:flex;gap:46px;width:max-content;animation:nxscroll 32s linear infinite;align-items:center}
@@ -232,9 +237,9 @@
     <div class="cta"><a class="btn btn-p" href="https://wa.me/263790226668?text=Hi%20CNAS" target="_blank" rel="noopener">Explore the live demo</a>
       <a class="btn btn-o" href="https://wa.me/263777791851?text=Hello%20CNAS%2C%20I%20would%20like%20a%20free%20consultation." target="_blank" rel="noopener">Free consultation</a></div>
   </div>
-  <div class="visual" aria-hidden="true">
-    <div class="orb"></div><div class="ring" style="width:420px;height:420px"></div><div class="ring" style="width:520px;height:520px;border-color:rgba(124,58,237,.18)"></div>
-    <div class="phone"><img src="img/bots/school-chat.jpg" alt=""></div>
+  <div class="visual">
+    <div class="orb"></div>
+    <img class="robot" src="img/hero-robot.jpg" srcset="img/hero-robot-600.jpg 600w, img/hero-robot.jpg 1000w" sizes="(max-width:900px) 92vw, 560px" alt="CNAS AI assistant robot with a glowing chat emblem" fetchpriority="high">
     <div class="call c1"><b>24/7</b>Replies to every customer, even at midnight</div>
     <div class="call c2"><b>13+</b>Live demos for different types of business</div>
     <div class="call c3"><b style="font-size:20px;white-space:nowrap">ZW · BW · ZA</b>Local teams in three countries</div>
