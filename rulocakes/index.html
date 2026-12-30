@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RuloCakes | Custom Cakes and Cupcakes · Order on WhatsApp</title>
-<meta name="description" content="RuloCakes bakes custom birthday cakes, wedding cakes and cupcake sets, designed for your occasion. Order on WhatsApp: 077 526 0398.">
+<meta name="description" content="RuloCakes by Rumbidzai Mlambo, Budiriro CABS, Harare, bakes custom birthday cakes, wedding cakes and cupcake sets, designed for your occasion. Order on WhatsApp: 077 526 0398.">
 <meta property="og:title" content="RuloCakes | Custom Cakes and Cupcakes">
 <meta property="og:description" content="Birthday cakes, wedding cakes and cupcake sets, designed for your moment. Order on WhatsApp: 077 526 0398.">
 <meta property="og:image" content="https://cnas.co.zw/rulocakes/img/wedding-green-gold.jpg">
@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://cnas.co.zw/rulocakes/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"RuloCakes","telephone":"+263775260398","url":"https://cnas.co.zw/rulocakes/","image":"https://cnas.co.zw/rulocakes/img/wedding-green-gold.jpg","servesCuisine":"Cakes"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"RuloCakes","telephone":"+263775260398","url":"https://cnas.co.zw/rulocakes/","image":"https://cnas.co.zw/rulocakes/img/wedding-green-gold.jpg","servesCuisine":"Cakes","founder":{"@type":"Person","name":"Rumbidzai Mlambo"},"address":{"@type":"PostalAddress","streetAddress":"Budiriro CABS","addressLocality":"Harare","addressCountry":"ZW"}}</script>
 <style>
 :root{--plum:#4a2545;--rose:#c2607a;--blush:#f7e8ee;--lilac:#ece6f7;--ink:#2b2230;--mute:#6f6475;--wa:#1faa59;--gold:#b88a3e}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -74,6 +74,17 @@ footer a{color:var(--rose)}
 .lb{position:fixed;inset:0;background:rgba(20,10,20,.88);display:none;align-items:center;justify-content:center;z-index:30;padding:20px}
 .lb img{max-height:90vh;border-radius:14px}
 .lb.on{display:flex}
+.prices{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.pcat{background:#fff;border:1px solid #f0dfe7;border-radius:22px;padding:22px 22px 10px}
+.pcat h3{font-family:'Playfair Display',serif;color:var(--plum);font-size:22px;margin-bottom:8px}
+.pi{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px dashed #ecd7e1}
+.pi:first-of-type{border-top:0}
+.pi b{display:block;font-weight:600}
+.pi small{color:var(--mute);font-size:13px}
+.pi .amt{font-weight:700;color:var(--rose);white-space:nowrap;font-size:17px}
+.pi .amt i{font-style:normal;font-weight:500;font-size:12px;color:var(--mute);display:block;text-align:right}
+.pnote{margin-top:18px;background:var(--blush);border-radius:16px;padding:14px 18px;color:var(--plum);font-size:15px}
+.ploading{color:var(--mute)}
 @media(max-width:860px){
  .hero .wrap,.baker .wrap{grid-template-columns:1fr}
  .hero{padding-top:28px}
@@ -99,7 +110,7 @@ footer a{color:var(--rose)}
   <p class="lead">Birthdays, weddings, anniversaries and every celebration in between. Tell us your idea and we will bake a cake that looks as good as it tastes.</p>
   <div class="cta">
    <a class="btn" href="https://wa.me/263775260398?text=Hello%20RuloCakes%2C%20I%20would%20like%20to%20order%20a%20cake.%20Occasion%3A%20%20Date%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Order on WhatsApp</a>
-   <a class="btn ghost" href="#gallery">See our cakes</a>
+   <a class="btn ghost" href="#prices">See prices</a>
   </div>
  </div>
  <div class="hero-img">
@@ -117,6 +128,13 @@ footer a{color:var(--rose)}
   <a class="cat" href="#gallery"><img src="img/grey-cupcake-set.jpg" alt="Cake and matching cupcake set" loading="lazy"><div><h3>Cake & cupcake sets</h3><p>A centrepiece cake with matching cupcakes.</p></div></a>
   <a class="cat" href="#gallery"><img src="img/best-dad.jpg" alt="Personalised cake for dad" loading="lazy"><div><h3>Personalised cakes</h3><p>Names, messages, photos and themes you choose.</p></div></a>
  </div>
+</div></section>
+
+<section id="prices" style="padding-top:0"><div class="wrap">
+ <h2>Prices</h2>
+ <p class="sub">Prices in US dollars. Every cake is made to order, so the final price depends on your design. Message us for an exact quote.</p>
+ <div class="prices" id="plist"><p class="ploading">Loading prices…</p></div>
+ <div id="pnote"></div>
 </div></section>
 
 <section id="gallery" style="padding-top:0"><div class="wrap">
@@ -154,7 +172,7 @@ footer a{color:var(--rose)}
  <div>
   <div class="eyebrow">Baked with love</div>
   <h2>From our kitchen to your celebration</h2>
-  <p class="sub" style="margin-bottom:24px">Every RuloCakes cake is baked, decorated and finished by hand. Planning a wedding or event? Ask us about cakes for your dessert table and setting up at your venue.</p>
+  <p class="sub" style="margin-bottom:24px">Every RuloCakes cake is baked, decorated and finished by hand by Rumbidzai Mlambo in Budiriro CABS, Harare. Planning a wedding or event? Ask us about cakes for your dessert table and setting up at your venue.</p>
   <a class="btn" href="https://wa.me/263775260398?text=Hello%20RuloCakes%2C%20I%20would%20like%20cakes%20for%20an%20event." target="_blank" rel="noopener">Ask about your event</a>
  </div>
 </div></section>
@@ -162,11 +180,12 @@ footer a{color:var(--rose)}
 <section><div class="wrap"><div class="final">
  <h2>Planning a celebration?</h2>
  <p>Message us on WhatsApp with your date and idea, and we will help you design the perfect cake.</p>
+ <p style="margin-top:-12px">📍 Budiriro CABS, Harare</p>
  <div class="phone">077 526 0398</div>
  <a class="btn" href="https://wa.me/263775260398?text=Hello%20RuloCakes%2C%20I%20would%20like%20to%20order%20a%20cake." target="_blank" rel="noopener">Order on WhatsApp</a>
 </div></div></section>
 
-<footer>© <span id="y"></span> RuloCakes · WhatsApp 077 526 0398<br>Page by <a href="https://cnas.co.zw">CNAS</a></footer>
+<footer>© <span id="y"></span> RuloCakes by Rumbidzai Mlambo · Budiriro CABS, Harare · WhatsApp 077 526 0398<br>Page by <a href="https://cnas.co.zw">CNAS</a></footer>
 
 <a class="btn float" href="https://wa.me/263775260398?text=Hello%20RuloCakes%2C%20I%20would%20like%20to%20order%20a%20cake." target="_blank" rel="noopener">Order on WhatsApp</a>
 <div class="lb" id="lb"><img alt=""></div>
@@ -175,6 +194,21 @@ document.getElementById('y').textContent=new Date().getFullYear();
 const lb=document.getElementById('lb'),li=lb.querySelector('img');
 document.querySelectorAll('.gallery img').forEach(i=>i.addEventListener('click',()=>{li.src=i.src;li.alt=i.alt;lb.classList.add('on')}));
 lb.addEventListener('click',()=>lb.classList.remove('on'));
+(function(){
+ var box=document.getElementById('plist'),nb=document.getElementById('pnote');
+ function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML}
+ function money(v){return '$'+(Math.round(v*100)%100?Number(v).toFixed(2):Math.round(v))}
+ function none(){box.innerHTML='<div class="pcat"><h3>Ask for a quote</h3><div class="pi"><div><b>Prices depend on size and design</b><small>Send your idea on WhatsApp and we will give you a price.</small></div></div></div>'}
+ fetch('https://api.cnas.co.zw/cnasbot/prices/rulocakes.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d||!d.items||!d.items.length){none();return}
+  var g={},order=[];d.items.forEach(function(it){var c=it.cat||'Other';if(!g[c]){g[c]=[];order.push(c)}g[c].push(it)});
+  box.innerHTML=order.map(function(c){return '<div class="pcat"><h3>'+esc(c)+'</h3>'+g[c].map(function(it){
+   var amt=(it.price==null)?'<span class="amt">Ask us</span>':'<span class="amt">'+(it.from?'<i>from</i>':'')+money(it.price)+'</span>';
+   return '<div class="pi"><div><b>'+esc(it.item)+'</b>'+(it.size?'<small>'+esc(it.size)+'</small>':'')+'</div>'+amt+'</div>'}).join('')+'</div>'}).join('');
+  if(d.note){nb.innerHTML='<div class="pnote">'+esc(d.note)+'</div>'}
+ }).catch(none);
+})();
+
 </script>
 </body>
 </html>
